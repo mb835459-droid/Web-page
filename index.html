@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stylish Form</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      width: 90%;
+      max-width: 700px;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-10px);}
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      margin-bottom: 15px;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    input:focus, textarea:focus { background: rgba(255,255,255,0.4); transform: scale(1.05); }
+    button {
+      background: linear-gradient(45deg, #2575fc, #6a11cb);
+      border: none;
+      color: white;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    button:hover { background: linear-gradient(45deg,#6a11cb,#2575fc); transform: scale(1.1); box-shadow:0 0 20px #6a11cb; }
+    .checkboxes, .radios { display:flex; flex-wrap:wrap; gap:10px; }
+    .checkboxes label, .radios label {
+      display:flex; align-items:center; gap:5px;
+      background:rgba(255,255,255,0.2); padding:6px 10px; border-radius:8px;
+      transition:all 0.3s ease;
+    }
+    .checkboxes label:hover, .radios label:hover { background:rgba(255,255,255,0.4); transform:scale(1.05); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Stylish Form</h1>
+    <form id="sampleForm">
+      <label>Full Name:</label>
+      <input type="text" name="fullname" required>
+
+      <label>Age:</label>
+      <input type="number" name="age">
+
+      <label>Date of Birth:</label>
+      <input type="date" name="dob">
+
+      <label>Upload File:</label>
+      <input type="file" name="resume">
+
+      <label>Preferences:</label>
+      <div class="checkboxes">
+        <label><input type="checkbox" name="pref" value="News"> News</label>
+        <label><input type="checkbox" name="pref" value="Offers"> Offers</label>
+        <label><input type="checkbox" name="pref" value="Updates"> Updates</label>
+      </div>
+
+      <label>Gender:</label>
+      <div class="radios">
+        <label><input type="radio" name="gender" value="Male"> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+      </div>
+
+      <label>About You:</label>
+      <textarea name="about" rows="3"></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('sampleForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = {};
+      for (const [key, value] of formData.entries()) {
+        if (data[key]) {
+          if (Array.isArray(data[key])) data[key].push(value);
+          else data[key] = [data[key], value];
+        } else data[key] = value;
+      }
+      localStorage.setItem('formData', JSON.stringify(data));
+      window.location.href = 'output.html';
+    });
+  </script>
+</body>
+</html>

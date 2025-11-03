@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Output</title>
+  <style>
+    body {
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(135deg, #ff9966, #00f2fe);
+      font-family: 'Poppins', sans-serif;
+      color:#fff;
+      overflow:hidden;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      width: 90%;
+      max-width: 600px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeIn 1s ease forwards;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 { text-align:center; margin-bottom:20px; text-shadow:0 0 10px #fff; }
+    table {
+      width:100%;
+      border-collapse: collapse;
+    }
+    td {
+      padding:10px;
+      border-bottom:1px solid rgba(255,255,255,0.3);
+    }
+    td:first-child { font-weight:bold; color:#fffa; }
+    tr:hover { background: rgba(255,255,255,0.1); }
+    button {
+      display:block;
+      margin:20px auto 0;
+      padding:10px 20px;
+      border:none;
+      border-radius:10px;
+      background: linear-gradient(45deg, #00f2fe, #ff9966);
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+      transition:all 0.3s ease;
+    }
+    button:hover { transform:scale(1.1); box-shadow:0 0 20px #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Submitted Details</h1>
+    <table id="dataTable"></table>
+    <button onclick="goBack()">← Back to Form</button>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('formData')) || {};
+    const table = document.getElementById('dataTable');
+    if (Object.keys(data).length === 0) {
+      table.innerHTML = '<tr><td colspan=\"2\">No data found.</td></tr>';
+    } else {
+      table.innerHTML = Object.entries(data)
+        .map(([key, val]) => `<tr><td>${key}</td><td>${Array.isArray(val)?val.join(', '):val}</td></tr>`)
+        .join('');
+    }
+
+    function goBack() {
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
